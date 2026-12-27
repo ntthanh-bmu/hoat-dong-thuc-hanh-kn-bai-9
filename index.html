@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 9 — Kiểm nghiệm viên bao O.P.Can</title>
+<style>
+:root{--blue:#265c8a;--ink:#18304a;--soft:#5d6e80;--bg:#eef4f9;--card:#fff;--green:#1e7846;--red:#c6283e;--amber:#b46e0a;--line:#cfdde9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4a6e,#2e6ea3);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.badge{display:none;background:#ffd75e;color:#5a4300;font-weight:700;border-radius:999px;padding:3px 14px;margin-top:10px}
+body.gv .badge{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:980px;margin:auto}
+nav button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--blue);color:#fff}
+nav button.done{border-color:var(--green);color:var(--green)}
+nav button.done.active{background:var(--green);color:#fff}
+nav button:disabled{opacity:.38;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:14px 14px 60px}
+section.ind{display:none;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(24,48,74,.10);margin-top:12px}
+section.ind.show{display:block}
+h2{margin:0 0 4px;font-size:clamp(20px,3.4vw,27px);color:var(--blue)}
+.req{background:#e8f1f8;border-left:5px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0}
+video{width:100%;border-radius:12px;background:#0d2238;display:block}
+.debai{font-weight:700;margin:18px 0 6px}
+.reveal-frames{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.frame-picker{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fbfdff}
+.frame-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.frame-choice{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.frame-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.error-detail{border:1.5px solid #f3c3cb;background:#fff7f8;border-radius:12px;padding:14px;margin:12px 0}
+.error-detail h3{margin:0 0 10px;color:var(--red)}
+.error-detail label{display:block;font-weight:700;margin:10px 0 5px}
+.error-detail textarea{min-height:64px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.skip{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.feedback{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.feedback.hint{display:block;background:#fff6e0;border:1.5px solid #ecc26a}
+.feedback.ok{display:block;background:#e5f4ec;border:1.5px solid #8fceac}
+.feedback.answer{display:block;background:#e8f1f8;border:1.5px solid var(--blue)}
+.feedback h3{margin:0 0 8px}
+.feedback ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#e8f1f8}
+.gv-answer{display:none;background:#fffbe8;border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px}
+body.gv .gv-answer{display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+.post-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:#fbfdff}
+.post-card h3{margin:0 0 8px;color:var(--blue)}
+.post-card input[type=text],.post-card input[type=number],.post-card select{font:inherit;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+.post-card input[type=text],.post-card input[type=number]{width:min(260px,100%)}
+.inline-input{display:inline-block;width:150px!important;margin:4px}
+.match-row{display:grid;grid-template-columns:1fr minmax(180px,1fr);gap:10px;align-items:center;margin:10px 0}
+.order-list{display:grid;gap:9px;margin:12px 0}
+.order-step{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.order-step .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:800}
+.order-step.selected{border-color:var(--blue);background:#e8f1f8}
+.order-step.selected .num{background:var(--blue);color:#fff}
+.reset-order{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lan3-banner{background:#fff6e0;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lan3-banner .timer{font-size:22px;font-weight:800;color:var(--red)}
+body.lan3-done .post-card .gv-answer{display:block}
+.completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
+@media(max-width:560px){.match-row{grid-template-columns:1fr}} 
+@media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 9 — Kiểm nghiệm viên bao O.P.Can</h1>
+  <p>Thuốc có nguồn gốc từ dược liệu · cao Bạch quả 40 mg/viên · Clip không có tiếng, hãy đọc phụ đề · Số liệu trong clip là ví dụ minh họa</p>
+  <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 4 chỉ tiêu, câu tổng hợp và hoạt động Post-test.</p>
+  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Cả 4 chỉ tiêu, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
+<script>
+const DATA=[
+{id:1,title:"Chỉ tiêu 1 — Tính chất",video:"clip-chi-tieu-1.mp4",
+ req:"Yêu cầu: viên nhẵn, màu đồng nhất. Nhận xét bằng cảm quan trên viên nguyên vẹn.",
+ frames:[["1.1","Thẻ chỉ tiêu, khay viên và lọ O.P.Can"],["1.2","Quan sát viên dưới ánh sáng ban ngày"],["1.3","Soi khay viên dưới đèn vàng góc phòng tối"],["1.4","Rửa viên bao dưới vòi nước"],["1.5","Ghi nhận xét vào sổ tay"],["1.6","Đối chiếu với yêu cầu chất lượng"]],
+ correct:"1.2",wrong:["1.3","1.4"],
+ missingOpts:["Chưa quan sát viên dưới ánh sáng ban ngày","Chưa ghi nhận xét vào sổ tay","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý nguồn sáng dùng để nhận xét màu viên ở từng khung, và viên bao có được rửa bằng nước trước khi quan sát tính chất hay không.",
+ errKeys:[[[ "den vang","anh sang vang","goc toi","phong toi"],["anh sang ban ngay","ban ngay"]],
+          [["rua","voi nuoc","nuoc"],["khong rua","nguyen ven","cam quan"]]],
+ verdictKeys:[["dat"],["nhan"],["dong nhat"]],
+ model:"<ul><li><b>Thao tác đúng — khung 1.2:</b> quan sát viên nguyên vẹn dưới ánh sáng ban ngày, nhận xét bề mặt nhẵn và màu đồng nhất.</li><li><b>Thao tác sai 1 — khung 1.3:</b> soi khay viên dưới đèn vàng trong góc phòng tối làm sai lệch nhận xét màu; sửa lại là đưa viên ra ánh sáng ban ngày rồi mới nhận xét.</li><li><b>Thao tác sai 2 — khung 1.4:</b> rửa viên bao dưới vòi nước làm ướt và bong vỏ bao, không còn là viên nguyên vẹn để nhận xét tính chất; sửa lại là không rửa viên, nhận xét bằng cảm quan trên viên nguyên vẹn.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì viên nhẵn, màu đồng nhất đúng yêu cầu.</li></ul>"},
+{id:2,title:"Chỉ tiêu 2 — Độ đồng đều khối lượng",video:"clip-chi-tieu-2.mp4",
+ req:"Yêu cầu: tiến hành với 20 viên, loại bỏ vỏ bao, cân riêng từng viên, tính khối lượng trung bình; giới hạn chênh lệch ±5% so với khối lượng trung bình khi khối lượng trung bình từ 250 mg; không quá hai đơn vị nằm ngoài giới hạn và không đơn vị nào vượt gấp đôi giới hạn đó. Ghi khối lượng tới 4 chữ số thập phân (ví dụ khối lượng trung bình 0,4000 g).",
+ frames:[["2.1","Thẻ chỉ tiêu, khay 20 viên"],["2.2","Loại bỏ vỏ bao của 20 viên"],["2.3","Cân riêng từng viên đã loại vỏ, 0,4020 g"],["2.4","Cân một viên còn nguyên vỏ bao, 0,4520 g"],["2.5","Cân chung 20 viên, 8,0000 g rồi chia 20"],["2.6","Khối lượng trung bình và giới hạn ±5%"],["2.7","Đối chiếu từng viên với giới hạn"]],
+ correct:"2.3",wrong:["2.4","2.5"],
+ missingOpts:["Chưa loại bỏ vỏ bao của 20 viên","Chưa tính khối lượng trung bình","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý viên đặt lên cân còn vỏ bao hay đã loại bỏ vỏ bao, và cân riêng từng viên hay cân chung cả 20 viên một lần. Ghi khối lượng tới 4 chữ số thập phân.",
+ errKeys:[[[ "con vo","nguyen vo","chua loai vo","ca vo"],["loai bo vo","loai vo","bo vo bao"]],
+          [["can chung","ca 20","20 vien mot lan","chia 20","chia trung binh"],["can rieng","tung vien"]]],
+ verdictKeys:[["dat"],["0,3800","0.3800","0,380","0.380"],["0,4200","0.4200","0,420","0.420"],["0/20","khong vien nao","khong qua hai","khong qua 2"]],
+ model:"<ul><li><b>Thao tác đúng — khung 2.3:</b> cân riêng từng viên đã loại bỏ vỏ bao và ghi khối lượng từng viên.</li><li><b>Thao tác sai 1 — khung 2.4:</b> cân một viên còn nguyên vỏ bao (0,4520 g); sửa lại là loại bỏ vỏ bao rồi mới cân viên.</li><li><b>Thao tác sai 2 — khung 2.5:</b> cân chung cả 20 viên một lần (8,0000 g) rồi chia cho 20, không biết khối lượng từng viên nên không đánh giá được độ đồng đều; sửa lại là cân riêng từng viên đã loại bỏ vỏ bao.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> khối lượng trung bình 0,4000 g, giới hạn ±5% là 0,3800–0,4200 g; 0/20 viên ngoài giới hạn, không viên nào vượt gấp đôi giới hạn nên đạt.</li></ul>"},
+{id:3,title:"Chỉ tiêu 3 — Định tính",video:"clip-chi-tieu-3.mp4",
+ req:"Yêu cầu: tiến hành bằng sắc ký lỏng trong phần định lượng; thời gian lưu của các pic chính quercetin (Q), kaempferol (K) và isorhamnetin (I) trên sắc ký đồ của mẫu thử và mẫu chuẩn phải phù hợp với nhau. Dung dịch chuẩn chỉ chứa quercetin chuẩn. Hệ thống đạt khả năng thích hợp khi độ lệch chuẩn tương đối của thời gian lưu và diện tích pic giữa các lần tiêm lặp lại không lớn hơn 2,0%.",
+ frames:[["3.1","Sắc ký đồ dung dịch chuẩn chỉ có quercetin"],["3.2","Tiêm lặp lại dung dịch chuẩn, thích hợp hệ thống"],["3.3","Sắc ký đồ mẫu thử xuất hiện các pic"],["3.4","Khoanh pic 4,2 phút ghi là quercetin"],["3.5","Chỉ đối chiếu quercetin rồi kết luận đạt"],["3.6","Ghi thời gian lưu ba pic chính vào sổ tay"],["3.7","Đối chiếu ba pic chính với mẫu chuẩn"]],
+ correct:"3.7",wrong:["3.4","3.5"],
+ missingOpts:["Chưa kiểm tra khả năng thích hợp của hệ thống","Chưa ghi thời gian lưu ba pic chính","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý pic được khoanh có thời gian lưu trùng với pic quercetin của mẫu chuẩn hay không, và kết luận định tính được ghi khi đã đối chiếu đủ ba pic chính hay chưa.",
+ errKeys:[[[ "4,2","pic dau","xuat hien dau","khoanh nham","khong trung"],["12,4","thoi gian luu","mau chuan","quercetin"]],
+          [["chi doi chieu quercetin","chi quercetin","chua doi chieu","hai pic"],["du ba pic","ba pic","kaempferol","isorhamnetin"]]],
+ verdictKeys:[["dat"],["quercetin","pic q"],["kaempferol","pic k"],["isorhamnetin","pic i"],["phu hop"]],
+ model:"<ul><li><b>Thao tác đúng — khung 3.7:</b> đối chiếu thời gian lưu của ba pic chính quercetin, kaempferol, isorhamnetin trên sắc ký đồ mẫu thử với mẫu chuẩn; dung dịch chuẩn chỉ chứa quercetin theo giáo trình.</li><li><b>Thao tác sai 1 — khung 3.4:</b> khoanh pic xuất hiện đầu tiên ở 4,2 phút và ghi là quercetin, trong khi thời gian lưu không trùng pic quercetin của mẫu chuẩn ở 12,4 phút; sửa lại là nhận diện pic theo thời gian lưu phù hợp với mẫu chuẩn.</li><li><b>Thao tác sai 2 — khung 3.5:</b> chỉ đối chiếu pic quercetin rồi kết luận đạt, hai pic chính kaempferol và isorhamnetin chưa được đối chiếu; sửa lại là đối chiếu đủ ba pic chính rồi mới kết luận.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì thời gian lưu của ba pic chính quercetin, kaempferol, isorhamnetin của mẫu thử phù hợp với mẫu chuẩn và hệ thống đạt thích hợp (RSD không lớn hơn 2,0%).</li></ul>"},
+{id:4,title:"Chỉ tiêu 4 — Định lượng flavonoid toàn phần",video:"clip-chi-tieu-4.mp4",
+ req:"Yêu cầu: hàm lượng flavonoid toàn phần từ 9 đến 11 mg/viên. HPLC cột pha đảo C18 (250 × 4,6 mm; 5 µm); pha động methanol – acetonitril – acid phosphoric 0,05% (15:25:60); phát hiện 370 nm; tốc độ dòng 1 ml/phút; thể tích tiêm 20 µl. Dung dịch thử được thủy phân flavonol glycosid bằng acid hydrocloric, đun hồi lưu 60 phút; hệ số chuyển đổi từ flavonol sang flavonol glycosid là 2,51.",
+ frames:[["4.1","Thẻ chỉ tiêu, điều kiện sắc ký HPLC"],["4.2","Cân quercetin chuẩn, bình 50 ml, siêu âm 10 phút"],["4.3","Pha loãng dung dịch chuẩn 10 ml thành 100 ml"],["4.4","Cân bột viên tương ứng 4 lần khối lượng trung bình"],["4.5","Thêm 40 ml methanol và 10 ml HCl 20%"],["4.6","Đun hồi lưu, đồng hồ hiện 30 phút thì tắt bếp"],["4.7","Làm nguội, lọc vào bình định mức 100 ml đến vạch"],["4.8","Pha loãng 10 ml dịch lọc thành 100 ml"],["4.9","Lọc màng 0,45 µm, sắc ký ở 370 nm"],["4.10","Diện tích pic, tính C = 64,8 µg/ml"],["4.11","Tính F = 10,17 mg/viên, đối chiếu 9–11"]],
+ correct:"4.11",wrong:["4.6","4.8"],
+ missingOpts:["Chưa lọc qua màng lọc 0,45 µm","Chưa kiểm tra khả năng thích hợp của hệ thống","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý thời gian đun hồi lưu thủy phân so với quy định 60 phút tính từ lúc bắt đầu sôi, và dung tích bình định mức dùng để pha loãng 10 ml dịch lọc.",
+ errKeys:[[[ "30 phut","30:00","chua du 60","nua thoi gian"],["60 phut","du 60","hoi luu 60"]],
+          [["100 ml","binh 100","thanh 100"],["25 ml","binh 25","thanh 25"]]],
+ verdictKeys:[["dat"],["10,17","10.17"],["9"],["11"]],
+ model:"<ul><li><b>Thao tác đúng — khung 4.11:</b> tính hàm lượng flavonoid toàn phần với hệ số chuyển đổi 2,51 và đối chiếu giới hạn 9–11 mg/viên.</li><li><b>Thao tác sai 1 — khung 4.6:</b> đun hồi lưu chỉ 30 phút rồi tắt bếp, thủy phân chưa đủ thời gian; sửa lại là đun hồi lưu 60 phút tính từ lúc bắt đầu sôi.</li><li><b>Thao tác sai 2 — khung 4.8:</b> pha loãng 10 ml dịch lọc thành 100 ml; sửa lại là pha loãng 10 ml thành 25 ml bằng hỗn hợp methanol – nước (1:1).</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> C = 27,0 × 720000/300000 = 64,8 µg/ml; F = 64,8 × 0,4000 × 2,51 × 250/(1,6000 × 1000) = 10,17 mg/viên, trong giới hạn 9–11 mg/viên nên đạt.</li></ul>"}
+];
+
+const gv=new URLSearchParams(location.search).get("gv")==="1";
+if(gv)document.body.classList.add("gv");
+const state={};let unlocked=6,current=1;
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function hit(text,groups){const t=norm(text);return groups.every(g=>g.some(k=>t.includes(norm(k))));}
+DATA.forEach(d=>{
+  state[d.id]={selected:new Set(),attempts:0,done:false};
+  const b=document.createElement("button");b.id="nav"+d.id;b.textContent=d.title.replace("Chỉ tiêu ","");
+  b.onclick=()=>show(d.id);nav.appendChild(b);
+  const sec=document.createElement("section");sec.className="ind";sec.id="sec"+d.id;
+  sec.innerHTML=`
+   <h2>${d.title}</h2><div class="req">${d.req}</div>
+   <video controls preload="metadata" playsinline src="${d.video}"></video>
+   <div class="quiz">
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <div class="frame-picker" hidden>
+      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <div class="error-details">${d.frames.map(f=>`
+        <div class="error-detail" data-code="${f[0]}" hidden>
+          <h3>Khung ${f[0]}</h3>
+          <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
+          <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
+        </div>`).join("")}
+      </div>
+    </div>
+    <fieldset><legend>2) Bước nào còn thiếu trong clip?</legend>
+      ${d.missingOpts.map((o,i)=>`<label class="opt"><input type="radio" name="miss${d.id}" value="${i}"> ${o}</label>`).join("")}
+    </fieldset>
+    <fieldset><legend>3) Đánh giá kết quả chỉ tiêu này</legend>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="dat"> Đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="khong"> Không đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="thulai"> Chưa kết luận được, phải thử lại</label>
+      <textarea id="verTxt${d.id}" placeholder="Căn cứ giới hạn: …" style="margin-top:8px"></textarea>
+    </fieldset>
+    <button class="submit" type="button">Nộp nhận xét</button>
+    <div class="feedback"></div>
+    <div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3>${d.model}</div>
+   </div>`;
+  main.appendChild(sec);
+  const picker=sec.querySelector(".frame-picker"),reveal=sec.querySelector(".reveal-frames");
+  reveal.onclick=()=>{
+    picker.hidden=!picker.hidden;
+    reveal.setAttribute("aria-expanded",String(!picker.hidden));
+    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+  };
+  sec.querySelectorAll(".frame-choice").forEach(btn=>{
+    btn.onclick=()=>{
+      const code=btn.dataset.code,st=state[d.id],detail=sec.querySelector(`.error-detail[data-code="${code}"]`);
+      if(st.selected.has(code)){st.selected.delete(code);btn.setAttribute("aria-pressed","false");detail.hidden=true;}
+      else{st.selected.add(code);btn.setAttribute("aria-pressed","true");detail.hidden=false;}
+    };
+  });
+  sec.querySelector(".submit").onclick=()=>grade(d,sec);
+});
+const fin=document.createElement("section");fin.className="ind";fin.id="sec5";
+fin.innerHTML=`<h2>Câu hỏi tổng hợp cuối bài</h2>
+<table><tr><th>Chỉ tiêu</th><th>Kết quả minh họa</th><th>Yêu cầu</th></tr>
+<tr><td>Tính chất</td><td>Viên nhẵn, màu đồng nhất</td><td>Viên nhẵn, màu đồng nhất</td></tr>
+<tr><td>Độ đồng đều khối lượng</td><td>Từng viên 0,3880–0,4140 g; 0/20 ngoài giới hạn</td><td>0,3800–0,4200 g (±5% của 0,4000 g)</td></tr>
+<tr><td>Định tính</td><td>Thời gian lưu Q, K, I phù hợp mẫu chuẩn</td><td>Ba pic chính phù hợp mẫu chuẩn</td></tr>
+<tr><td>Định lượng flavonoid toàn phần</td><td>10,17 mg/viên</td><td>9–11 mg/viên</td></tr></table>
+<p class="debai">Hãy kết luận mẫu viên bao O.P.Can minh họa đạt hay không đạt yêu cầu kiểm nghiệm của bài, và chỉ ra chỉ tiêu sát giới hạn nhất.</p>
+<label class="opt"><input type="radio" name="finVer" value="dat"> Mẫu đạt yêu cầu kiểm nghiệm</label>
+<label class="opt"><input type="radio" name="finVer" value="khong"> Mẫu không đạt yêu cầu kiểm nghiệm</label>
+<textarea id="finTxt" placeholder="Chỉ tiêu sát giới hạn nhất là … vì … (ghi khối lượng tới 4 chữ số thập phân)" style="margin-top:8px"></textarea>
+<button class="submit" type="button">Nộp kết luận</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Mẫu đạt vì cả 4 chỉ tiêu đều đạt. Chỉ tiêu sát giới hạn nhất là độ đồng đều khối lượng: viên nặng nhất 0,4140 g, gần giới hạn trên 0,4200 g (±5% của khối lượng trung bình 0,4000 g) nhất trong các chỉ tiêu có số liệu, nhưng vẫn trong giới hạn và 0/20 viên nằm ngoài giới hạn nên đạt.</p></div>`;
+main.appendChild(fin);
+const fb=document.createElement("button");fb.id="nav5";fb.textContent="Tổng hợp";fb.onclick=()=>show(5);nav.appendChild(fb);
+let finAttempts=0,finDone=false;
+fin.querySelector(".submit").onclick=()=>{
+  if(finDone)return;
+  const v=(fin.querySelector('input[name=finVer]:checked')||{}).value;
+  const t=document.getElementById("finTxt").value.trim();
+  const box=fin.querySelector(".feedback");
+  if(!v||t.length<10){box.className="feedback hint";box.innerHTML="<h3>Bạn chưa trả lời đầy đủ.</h3><p>Hãy chọn kết luận đạt/không đạt và ghi ngắn chỉ tiêu sát giới hạn nhất kèm lý do rồi nộp lại. Lần nộp chưa đầy đủ này không tính là một lần làm.</p>";return;}
+  const parts={"kết luận đạt/không đạt của mẫu":v==="dat",
+    "chỉ tiêu sát giới hạn nhất kèm căn cứ":hit(t,[["do dong deu","khoi luong"],["0,4140","0.4140","0,414","0.414"],["0,4200","0.4200","0,420","0.420","gioi han tren","sat gioi han"]])};
+  const allOk=Object.values(parts).every(Boolean);
+  finAttempts++;
+  if(allOk||finAttempts>=2){
+    finDone=true;
+    fin.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận câu tổng hợp.</h3><p>Hãy chuyển sang hoạt động Post-test ở mục lục phía trên. Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+    checkCompletion();
+    show(current);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${finAttempts}</h3><p>Gợi ý ôn tập: so từng kết quả minh họa với giới hạn của nó, chú ý viên nặng nhất so với giới hạn trên của độ đồng đều khối lượng. Hãy xem lại bảng kết quả và nộp lần 2.</p>`;
+  }
+};
+
+const post=document.createElement("section");post.className="ind";post.id="sec6";
+post.innerHTML=`<h2>Hoạt động Post-test nhiều hình thức</h2>
+<div class="req">Hãy hoàn thiện cả 4 hoạt động dưới đây. Mỗi hoạt động làm tối đa 2 lần; sau mỗi lần nộp, trang cho biết hoạt động đó đúng hay chưa đúng, bạn đã đúng bao nhiêu trên 4 hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</div>
+<div class="lan3-banner" id="lan3Notice"></div>
+<div class="gv-answer"><h3>Hướng dẫn giáo viên — mở lần ba tính điểm</h3><p>Sau khi kết thúc buổi thực hành trên lớp, gửi cho sinh viên địa chỉ trang này kèm tham số <b>?lan3=10</b> để mở lần ba tính điểm với thời gian làm bài 10 phút; đổi số sau dấu bằng để chọn thời lượng khác, ví dụ ?lan3=15 là 15 phút, ?lan3=1 mở lần ba với thời lượng mặc định 10 phút. Đồng hồ đếm ngược bắt đầu khi sinh viên mở link, hết giờ trang tự nộp và khóa bài. Sinh viên nộp một lượt đủ 4 hoạt động; sau khi nộp hoặc hết giờ, trang hiện kết quả, tỉ lệ phần trăm và đáp án, sinh viên không sửa bài được nữa.</p></div>
+
+<article class="post-card" id="post1">
+<h3>Post-test 1 — Tính chất: điền vào chỗ trống</h3>
+<p class="debai">Hãy hoàn thiện dòng ghi sổ tay cho mẫu viên bao quan sát bằng cảm quan dưới ánh sáng ban ngày.</p>
+<p>“Viên <input class="inline-input" type="text" id="pt1a" autocomplete="off" placeholder="điền đặc điểm bề mặt">, màu <input class="inline-input" type="text" id="pt1b" autocomplete="off" placeholder="điền đặc điểm màu">.”</p>
+<button class="submit" type="button">Nộp hoạt động 1</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>“Viên nhẵn, màu đồng nhất.” Nhận xét bằng cảm quan trên viên nguyên vẹn dưới ánh sáng ban ngày, không rửa viên bao bằng nước trước khi quan sát.</p></div>
+</article>
+
+<article class="post-card" id="post2">
+<h3>Post-test 2 — Độ đồng đều khối lượng: sắp xếp thứ tự</h3>
+<p class="debai">Hãy bấm chọn các bước thử độ đồng đều khối lượng viên bao theo đúng thứ tự thực hiện.</p>
+<div class="order-list">
+<button class="order-step" type="button" data-step="3"><span class="num">?</span><span>Tính khối lượng trung bình mv của 20 viên</span></button>
+<button class="order-step" type="button" data-step="1"><span class="num">?</span><span>Loại bỏ vỏ bao của 20 viên</span></button>
+<button class="order-step" type="button" data-step="5"><span class="num">?</span><span>Đếm số viên nằm ngoài giới hạn và kết luận</span></button>
+<button class="order-step" type="button" data-step="2"><span class="num">?</span><span>Cân riêng từng viên đã loại bỏ vỏ bao</span></button>
+<button class="order-step" type="button" data-step="4"><span class="num">?</span><span>Tính giới hạn chênh lệch ±5% so với mv</span></button>
+</div>
+<button class="reset-order" type="button" id="pt2Reset">Chọn lại thứ tự</button><br>
+<button class="submit" type="button">Nộp hoạt động 2</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Thứ tự đúng: 1) loại bỏ vỏ bao của 20 viên; 2) cân riêng từng viên đã loại bỏ vỏ bao; 3) tính khối lượng trung bình mv; 4) tính giới hạn chênh lệch ±5% so với mv; 5) đếm số viên nằm ngoài giới hạn và kết luận (không quá hai đơn vị ngoài giới hạn, không đơn vị nào vượt gấp đôi giới hạn).</p></div>
+</article>
+
+<article class="post-card" id="post3">
+<h3>Post-test 3 — Định tính: nối cột</h3>
+<p class="debai">Hãy nối mỗi pic chính trên sắc ký đồ mẫu thử minh họa với thời gian lưu của nó và chọn thành phần của dung dịch chuẩn theo giáo trình.</p>
+<div class="match-row"><label for="pt3Q">Quercetin (Q)</label>
+<select id="pt3Q"><option value="">Chọn thời gian lưu</option><option value="a">18,6 phút</option><option value="b">12,4 phút</option><option value="c">4,2 phút</option><option value="d">24,1 phút</option></select></div>
+<div class="match-row"><label for="pt3K">Kaempferol (K)</label>
+<select id="pt3K"><option value="">Chọn thời gian lưu</option><option value="a">24,1 phút</option><option value="b">4,2 phút</option><option value="c">18,6 phút</option><option value="d">12,4 phút</option></select></div>
+<div class="match-row"><label for="pt3I">Isorhamnetin (I)</label>
+<select id="pt3I"><option value="">Chọn thời gian lưu</option><option value="a">12,4 phút</option><option value="b">24,1 phút</option><option value="c">18,6 phút</option><option value="d">4,2 phút</option></select></div>
+<fieldset><legend>Dung dịch chuẩn dùng trong bài chứa chất chuẩn nào?</legend>
+<label class="opt"><input type="radio" name="pt3Std" value="q"> Chỉ quercetin chuẩn</label>
+<label class="opt"><input type="radio" name="pt3Std" value="qki"> Quercetin, kaempferol và isorhamnetin chuẩn</label>
+<label class="opt"><input type="radio" name="pt3Std" value="extract"> Cao Bạch quả chuẩn</label>
+</fieldset>
+<button class="submit" type="button">Nộp hoạt động 3</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Quercetin (Q) nối với 12,4 phút, trùng thời gian lưu pic quercetin của mẫu chuẩn; kaempferol (K) nối với 18,6 phút; isorhamnetin (I) nối với 24,1 phút. Pic ở 4,2 phút không phải pic chính. Dung dịch chuẩn theo giáo trình chỉ chứa quercetin chuẩn (khoảng 27 µg/ml).</p></div>
+</article>
+
+<article class="post-card" id="post4">
+<h3>Post-test 4 — Định lượng: tính toán ngắn</h3>
+<p class="debai">Hãy tính hàm lượng flavonoid toàn phần và đánh giá kết quả kèm căn cứ.</p>
+<p>Diện tích pic mẫu thử SQ = 380000, SK = 160000, SI = 120000; diện tích pic quercetin chuẩn SQc = 300000; nồng độ chuẩn CQc = 27,0 µg/ml; khối lượng trung bình viên mv = 0,4000 g; lượng cân bột viên mT = 1,6000 g. Công thức: C = CQc × (SQ + SK + SI)/SQc; F = C × mv × 2,51 × 250/(mT × 1000).</p>
+<p><label>Hàm lượng flavonoid toàn phần F (mg/viên): <input type="text" inputmode="decimal" id="pt4Value" autocomplete="off" placeholder="Ví dụ: 9,32"></label></p>
+<label class="opt"><input type="radio" name="pt4Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt4Basis"><b>Giải thích:</b></label></p>
+<textarea id="pt4Basis" placeholder="Giải thích căn cứ: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 4</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>C = 27,0 × (380000 + 160000 + 120000)/300000 = 27,0 × 660000/300000 = 59,4 µg/ml. F = 59,4 × 0,4000 × 2,51 × 250/(1,6000 × 1000) ≈ 9,32 mg/viên, nằm trong giới hạn 9–11 mg/viên nên đạt.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: hàm lượng flavonoid toàn phần khoảng 9,32 mg/viên nằm trong giới hạn 9–11 mg/viên nên đạt.</p></div>
+</article>
+
+<div id="completion" class="completion-box" hidden>
+<h3 style="margin:0 0 8px">Bạn đã hoàn thiện hoạt động</h3>
+<p>Bạn đã trả lời đầy đủ câu hỏi của cả 4 chỉ tiêu, câu tổng hợp và 4 hoạt động Post-test. Hãy chụp hoặc lưu màn hình hoàn thành này để đối chiếu khi vào lớp nếu giảng viên yêu cầu.</p>
+<p id="completionScore"></p>
+<p><b>Đáp án chi tiết sẽ được thảo luận trên lớp.</b></p>
+</div>`;
+main.appendChild(post);
+const pb=document.createElement("button");pb.id="nav6";pb.textContent="Post-test";pb.onclick=()=>show(6);nav.appendChild(pb);
+const postState={};let orderPick=[];const postValidators={},postHints={};
+function postScore(){const c=[1,2,3,4].filter(i=>postState[i]&&postState[i].correct).length;return{c,p:Math.round(c/4*100)};}
+function criteriaScore(){const c=[1,2,3,4].filter(i=>state[i].correct).length;return{c,p:Math.round(c/4*100)};}
+function parseNum(v){const n=Number(String(v||"").trim().replace(",","."));return Number.isFinite(n)?n:null;}
+function radioVal(name){const el=post.querySelector(`input[name=${name}]:checked`);return el?el.value:"";}
+function submitPost(n,validate,hint){
+  const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+  const st=postState[n]||(postState[n]={attempts:0,done:false});
+  if(st.done)return;
+  const result=validate();
+  if(result.missing&&result.missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${result.missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+  }
+  st.attempts++;
+  const parts=result.parts,allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const sc=postScore();
+  const scoreLine=`<p><b>Hoạt động Post-test ${n}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${sc.c}/4 hoạt động Post-test (${sc.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    st.done=true;card.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành hoạt động Post-test ${n}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+checkCompletion();
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${hint}</p><p>Hãy xem lại yêu cầu của chỉ tiêu và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+postValidators[1]=()=>{
+  const a=norm(document.getElementById("pt1a").value.trim()),b=norm(document.getElementById("pt1b").value.trim());
+  const missing=[];if(!a)missing.push("điền đặc điểm bề mặt viên");if(!b)missing.push("điền đặc điểm màu viên");
+  if(missing.length)return{missing};
+  return{parts:{"bề mặt viên":a==="nhan","màu viên":b==="dong nhat"}};
+};postHints[1]="yêu cầu tính chất của viên bao gồm đặc điểm bề mặt viên và tính đồng nhất của màu viên.";
+post.querySelectorAll(".order-step").forEach(btn=>btn.onclick=()=>{
+  const step=Number(btn.dataset.step);
+  if(orderPick.includes(step))return;
+  orderPick.push(step);btn.classList.add("selected");
+  btn.querySelector(".num").textContent=orderPick.length;
+});
+document.getElementById("pt2Reset").onclick=()=>{
+  orderPick=[];post.querySelectorAll(".order-step").forEach(btn=>{btn.classList.remove("selected");btn.querySelector(".num").textContent="?";});
+};
+postValidators[2]=()=>{
+  if(orderPick.length<5)return{missing:["bấm chọn đủ 5 bước theo thứ tự"]};
+  return{parts:{"loại bỏ vỏ bao trước khi cân":orderPick[0]===1&&orderPick[1]===2,
+    "tính khối lượng trung bình rồi mới tính giới hạn ±5%":orderPick[2]===3&&orderPick[3]===4,
+    "đếm số viên ngoài giới hạn và kết luận sau cùng":orderPick[4]===5}};
+};postHints[2]="loại bỏ vỏ bao và cân riêng từng viên trước, tính khối lượng trung bình rồi mới suy ra giới hạn ±5% để đếm số viên nằm ngoài giới hạn.";
+postValidators[3]=()=>{
+  const q=document.getElementById("pt3Q").value,k=document.getElementById("pt3K").value,i=document.getElementById("pt3I").value,std=radioVal("pt3Std");
+  const missing=[];if(!q||!k||!i)missing.push("nối đủ ba pic chính với thời gian lưu");if(!std)missing.push("chọn thành phần của dung dịch chuẩn");
+  if(missing.length)return{missing};
+  return{parts:{"nối pic quercetin với thời gian lưu":q==="b",
+    "nối pic kaempferol với thời gian lưu":k==="c",
+    "nối pic isorhamnetin với thời gian lưu":i==="b",
+    "thành phần dung dịch chuẩn theo giáo trình":std==="q"}};
+};postHints[3]="pic quercetin của mẫu thử trùng thời gian lưu với pic quercetin duy nhất của dung dịch chuẩn; hai pic chính còn lại xuất hiện sau pic quercetin, pic ở 4,2 phút không phải pic chính.";
+postValidators[4]=()=>{
+  const f=parseNum(document.getElementById("pt4Value").value),ver=radioVal("pt4Ver"),basis=document.getElementById("pt4Basis").value.trim();
+  const missing=[];if(f===null)missing.push("nhập hàm lượng F tính được");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");if(basis.length<8)missing.push("ghi giải thích căn cứ đánh giá hàm lượng");
+  if(missing.length)return{missing};
+  return{parts:{"hàm lượng F tính từ diện tích pic":Math.abs(f-9.32)<=0.15,
+    "đánh giá đạt/không đạt":ver==="dat",
+    "căn cứ giới hạn 9–11 mg/viên":hit(basis,[["9"],["11"]])}};
+};postHints[4]="tính C từ tổng diện tích ba pic chính so với diện tích pic quercetin chuẩn, rồi nhân hệ số chuyển đổi 2,51 trong công thức F và so với giới hạn 9–11 mg/viên.";
+
+const lan3Param=new URLSearchParams(location.search).get("lan3");
+const lan3Mode=lan3Param!==null;
+const lan3Minutes=lan3Mode?(Number(lan3Param)>1?Number(lan3Param):10):0;
+let lan3Finished=false,lan3Timer=null;
+const lan3Notice=document.getElementById("lan3Notice");
+if(!lan3Mode){
+  lan3Notice.innerHTML="<b>Post-test lần ba tính điểm chưa mở.</b> Hai lần làm hiện tại là luyện tập. Lần ba tính điểm sẽ do giảng viên mở bằng link riêng sau khi kết thúc buổi thực hành trên lớp theo thời khóa biểu, có giới hạn thời gian làm bài.";
+  for(let n=1;n<=4;n++)document.querySelector("#post"+n+" .submit").onclick=()=>submitPost(n,postValidators[n],postHints[n]);
+}else{
+  lan3Notice.innerHTML=`<b>Post-test lần ba — tính điểm.</b> Hãy làm đủ cả 4 hoạt động rồi nộp một lần. Thời gian làm bài: <b>${lan3Minutes} phút</b>, đồng hồ đếm ngược đã bắt đầu; hết giờ trang tự nộp và khóa bài. Sau khi nộp, trang hiện kết quả và đáp án, bạn không sửa bài được nữa. <span class="timer" id="lan3Timer"></span>`;
+  post.querySelectorAll(".post-card .submit,#pt2Reset").forEach(b=>b.style.display="none");
+  const lan3Btn=document.createElement("button");lan3Btn.className="submit";lan3Btn.id="lan3Submit";
+  lan3Btn.textContent="Nộp bài Post-test lần ba (tính điểm)";
+  document.getElementById("completion").before(lan3Btn);
+  const resultBox=document.createElement("div");resultBox.className="completion-box";resultBox.id="lan3Result";resultBox.hidden=true;
+  document.getElementById("completion").before(resultBox);
+  const deadline=Date.now()+lan3Minutes*60000;
+  function tickLan3(){
+    const left=Math.max(0,deadline-Date.now());
+    const mm=String(Math.floor(left/60000)).padStart(2,"0"),ss=String(Math.floor(left%60000/1000)).padStart(2,"0");
+    document.getElementById("lan3Timer").textContent="Thời gian còn lại: "+mm+":"+ss;
+    if(left<=0)finishLan3(true);
+  }
+  function finishLan3(auto){
+    if(lan3Finished)return;
+    const results={},missingAll=[];
+    for(let n=1;n<=4;n++){
+      const r=postValidators[n]();
+      if(r.missing&&r.missing.length){results[n]=false;missingAll.push("Hoạt động "+n+": "+r.missing.join("; "));}
+      else results[n]=Object.values(r.parts).every(Boolean);
+    }
+    if(!auto&&missingAll.length){
+      resultBox.hidden=false;
+      resultBox.innerHTML="<h3>Bạn chưa trả lời đầy đủ, chưa nộp bài lần ba.</h3><p>Còn thiếu: "+missingAll.join(" · ")+". Hãy bổ sung rồi nộp lại trong thời gian còn lại.</p>";
+      resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+    }
+    lan3Finished=true;clearInterval(lan3Timer);
+    let correct=0;
+    for(let n=1;n<=4;n++){
+      const st=postState[n]||(postState[n]={attempts:0,done:false});
+      st.attempts=3;st.done=true;st.correct=results[n];if(results[n])correct++;
+      const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+      box.className=results[n]?"feedback ok":"feedback hint";
+      box.innerHTML=`<h3>Hoạt động Post-test ${n} (lần ba tính điểm): ${results[n]?"Đúng":"Chưa đúng"}.</h3><p>Bài làm đã được khóa, đáp án của hoạt động này hiện ngay dưới đây.</p>`;
+      const ans=card.querySelector(".gv-answer h3");if(ans)ans.textContent="Đáp án";
+    }
+    post.querySelectorAll(".post-card input,.post-card select,.post-card textarea,.post-card button").forEach(el=>el.disabled=true);
+    lan3Btn.disabled=true;document.body.classList.add("lan3-done");
+    const pct=Math.round(correct/4*100);
+    resultBox.hidden=false;
+    resultBox.innerHTML=`<h3>Kết quả Post-test lần ba${auto?" (hết giờ, trang tự nộp)":""}</h3><p><b>Bạn đã đúng ${correct}/4 hoạt động Post-test (${pct}%).</b> Đây là điểm lần ba tính chính thức, chấm trên bài bạn đã nộp; bài làm đã khóa và không sửa được nữa. Đáp án từng hoạt động hiện ở mỗi hoạt động phía trên.</p><p>Hãy chụp màn hình kết quả này và nộp lại theo yêu cầu của giảng viên.</p>`;
+    lan3Notice.innerHTML="<b>Post-test lần ba đã nộp và khóa bài.</b> Kết quả và đáp án hiện ở phần Post-test phía dưới.";
+    resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  lan3Btn.onclick=()=>finishLan3(false);
+  tickLan3();lan3Timer=setInterval(tickLan3,250);
+}
+
+function show(id){
+  current=id;
+  document.querySelectorAll("section.ind").forEach(s=>s.classList.add("show"));
+  for(let i=1;i<=6;i++){const b=document.getElementById("nav"+i);
+    b.classList.toggle("active",i===id);
+    b.disabled=false;
+    if(i<=4)b.classList.toggle("done",state[i].done);}
+  const target=document.getElementById("sec"+id);
+  if(target&&window.__started)target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function checkCompletion(){
+  const allCriteria=[1,2,3,4].every(i=>state[i].done);
+  const allPost=[1,2,3,4].every(i=>postState[i]&&postState[i].done);
+  if(allCriteria&&finDone&&allPost){
+    const done=document.getElementById("completion");done.hidden=false;
+    const ps=postScore(),cs=criteriaScore();
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/4 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/4 chỉ tiêu trong phần chọn khung hình (${cs.p}%).`;
+    done.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+function grade(d,sec){
+  const st=state[d.id];
+  if(st.done)return;
+  const miss=(sec.querySelector(`input[name=miss${d.id}]:checked`)||{}).value;
+  const ver=(sec.querySelector(`input[name=ver${d.id}]:checked`)||{}).value;
+  const verTxt=document.getElementById("verTxt"+d.id).value.trim();
+  const box=sec.querySelector(".feedback");
+  const missing=[];
+  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  const errTxt={},fixTxt={};
+  sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
+  sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
+  st.selected.forEach(code=>{
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+  });
+  if(miss===undefined)missing.push("chọn bước còn thiếu");
+  if(!ver)missing.push("chọn đánh giá đạt/không đạt/thử lại");
+  if(verTxt.length<5)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  st.attempts++;
+  const selected=[...st.selected].sort();
+  const parts={
+    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
+    "đánh giá đạt/không đạt kèm căn cứ":ver==="dat"&&hit(verTxt,d.verdictKeys)};
+  const allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const cs=criteriaScore();
+  const scoreLine=`<p><b>${d.title}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${cs.c}/4 chỉ tiêu (${cs.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành ${d.title.toLowerCase()}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p><p>${d.id<4?"Hãy chuyển sang chỉ tiêu tiếp theo ở mục lục phía trên.":"Hãy trả lời câu hỏi tổng hợp cuối bài."}</p>`;
+    sec.querySelector(".submit").disabled=true;
+    finish(d);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${d.hint}</p><p>Hãy xem lại clip và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(d){
+  state[d.id].done=true;
+  checkCompletion();
+  show(current);
+}
+show(1);window.__started=true;
+</script>
+</body>
+</html>
