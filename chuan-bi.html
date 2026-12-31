@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoạt động đề xuất chuẩn bị — Bài 9 — Kiểm nghiệm viên bao O.P.Can</title>
+<style>
+:root{--blue:#265c8a;--ink:#18304a;--soft:#5d6e80;--bg:#eef4f9;--card:#fff;--green:#1e7846;--red:#c6283e;--amber:#b46e0a;--line:#cfdde9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4a6e,#2e6ea3);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.badge{display:none;background:#ffd75e;color:#5a4300;font-weight:700;border-radius:999px;padding:3px 14px;margin-top:10px}
+body.gv .badge{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:980px;margin:auto}
+nav button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--blue);color:#fff}
+nav button.done{border-color:var(--green);color:var(--green)}
+nav button.done.active{background:var(--green);color:#fff}
+nav button:disabled{opacity:.38;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:14px 14px 60px}
+section.ind{display:none;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(24,48,74,.10);margin-top:12px}
+section.ind.show{display:block}
+h2{margin:0 0 4px;font-size:clamp(20px,3.4vw,27px);color:var(--blue)}
+.req{background:#e8f1f8;border-left:5px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0}
+video{width:100%;border-radius:12px;background:#0d2238;display:block}
+.debai{font-weight:700;margin:18px 0 6px}
+.reveal-frames{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.frame-picker{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fbfdff}
+.frame-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.frame-choice{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.frame-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.error-detail{border:1.5px solid #f3c3cb;background:#fff7f8;border-radius:12px;padding:14px;margin:12px 0}
+.error-detail h3{margin:0 0 10px;color:var(--red)}
+.error-detail label{display:block;font-weight:700;margin:10px 0 5px}
+.error-detail textarea{min-height:64px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.skip{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.feedback{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.feedback.hint{display:block;background:#fff6e0;border:1.5px solid #ecc26a}
+.feedback.ok{display:block;background:#e5f4ec;border:1.5px solid #8fceac}
+.feedback.answer{display:block;background:#e8f1f8;border:1.5px solid var(--blue)}
+.feedback h3{margin:0 0 8px}
+.feedback ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#e8f1f8}
+.gv-answer{display:none;background:#fffbe8;border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px}
+body.gv .gv-answer{display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+.post-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:#fbfdff}
+.post-card h3{margin:0 0 8px;color:var(--blue)}
+.post-card input[type=text],.post-card input[type=number],.post-card select{font:inherit;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+.post-card input[type=text],.post-card input[type=number]{width:min(260px,100%)}
+.inline-input{display:inline-block;width:150px!important;margin:4px}
+.match-row{display:grid;grid-template-columns:1fr minmax(180px,1fr);gap:10px;align-items:center;margin:10px 0}
+.order-list{display:grid;gap:9px;margin:12px 0}
+.order-step{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.order-step .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:800}
+.order-step.selected{border-color:var(--blue);background:#e8f1f8}
+.order-step.selected .num{background:var(--blue);color:#fff}
+.reset-order{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lan3-banner{background:#fff6e0;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lan3-banner .timer{font-size:22px;font-weight:800;color:var(--red)}
+body.lan3-done .post-card .gv-answer{display:block}
+.completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
+@media(max-width:560px){.match-row{grid-template-columns:1fr}} 
+@media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+
+/* chuan-bi */
+#chuan-bi{margin-top:12px}
+#chuan-bi .cb-grid{display:grid;gap:14px}
+#chuan-bi label.cb-label{display:block;font-weight:700;margin:0 0 6px;color:var(--blue)}
+#chuan-bi textarea{min-height:92px;background:#fbfdff}
+#chuan-bi .cb-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#chuan-bi .cb-file{border:1.5px dashed var(--blue);border-radius:10px;padding:11px 14px;background:#fbfdff;cursor:pointer;font-weight:600;color:var(--blue)}
+#chuan-bi .cb-file input{display:block;margin-top:8px;font:inherit;color:var(--ink)}
+#chuan-bi img.cb-preview{max-width:100%;max-height:420px;border-radius:12px;border:1.5px solid var(--line);margin-top:12px;display:none}
+#chuan-bi .cb-note{color:var(--soft);font-size:14.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 9 — Kiểm nghiệm viên bao O.P.Can</h1>
+  <p>Hoạt động đề xuất chuẩn bị mẫu thử, dụng cụ và hóa chất/thuốc thử</p>
+</header>
+<main id="main"><section class="ind show" id="chuan-bi">
+<h2>Hoạt động đề xuất chuẩn bị</h2>
+<div class="req"><b>Đề bài:</b> Hãy đề xuất phần chuẩn bị cho bài thực hành này trước buổi học trên lớp. Gõ trực tiếp vào ba ô dưới đây rồi bấm <b>Nộp phần gõ tay</b>, hoặc viết tay, chụp hình rõ nét, chọn hình ảnh rồi bấm <b>Nộp hình ảnh bài viết tay</b>.</div>
+<div class="cb-grid">
+<div><label class="cb-label" for="cb-mau">Chuẩn bị mẫu thử</label><textarea id="cb-mau" placeholder="Đề xuất số viên bao cần chuẩn bị cho từng chỉ tiêu và lý do..."></textarea></div>
+<div><label class="cb-label" for="cb-dungcu">Chuẩn bị dụng cụ</label><textarea id="cb-dungcu" placeholder="Đề xuất thiết bị, dụng cụ, số lượng và chỉ tiêu sử dụng..."></textarea></div>
+<div><label class="cb-label" for="cb-hoachat">Chuẩn bị hóa chất/thuốc thử</label><textarea id="cb-hoachat" placeholder="Đề xuất tên hóa chất/thuốc thử, nồng độ và lượng dự kiến..."></textarea></div>
+</div>
+<div class="cb-actions"><button type="button" class="submit" id="cb-submit-text">Nộp phần gõ tay</button>
+<label class="cb-file">Chọn hình ảnh bài viết tay<input type="file" id="cb-image" accept="image/*"></label>
+<button type="button" class="submit" id="cb-submit-image">Nộp hình ảnh bài viết tay</button></div>
+<p class="cb-note" id="cb-image-name"></p><img class="cb-preview" id="cb-preview" alt="Hình ảnh bài viết tay đã chọn">
+<div class="feedback" id="cb-feedback" role="status"></div>
+</section>
+</main>
+<footer>Hoàn thành hoạt động đề xuất chuẩn bị trước buổi thực hành trên lớp. Bạn có thể nộp phần gõ tay hoặc hình ảnh bài viết tay.</footer>
+<script>
+(function(){
+ const key="chuan-bi-bai-9";const $=id=>document.getElementById(id);
+ const fields=["cb-mau","cb-dungcu","cb-hoachat"];let imageData="",imageName="";
+ const fb=$("cb-feedback");
+ function say(msg,ok){fb.className="feedback "+(ok?"ok":"hint");fb.innerHTML="<h3>"+(ok?"Đã ghi nhận":"Chưa đủ thông tin")+"</h3><p>"+msg+"</p>";}
+ function save(mode){const data={mode:mode,time:new Date().toLocaleString("vi-VN"),mau:$("cb-mau").value,dungcu:$("cb-dungcu").value,hoachat:$("cb-hoachat").value,imageName:imageName,imageData:imageData};
+  try{localStorage.setItem(key,JSON.stringify(data));}catch(e){try{data.imageData="";localStorage.setItem(key,JSON.stringify(data));}catch(_ ){}}
+  return data;}
+ try{const old=JSON.parse(localStorage.getItem(key)||"null");if(old){$("cb-mau").value=old.mau||"";$("cb-dungcu").value=old.dungcu||"";$("cb-hoachat").value=old.hoachat||"";imageName=old.imageName||"";imageData=old.imageData||"";
+  if(imageName)$("cb-image-name").textContent="Hình đã chọn: "+imageName;
+  if(imageData){$("cb-preview").src=imageData;$("cb-preview").style.display="block";}
+  if(old.mode)say("Phần đề xuất chuẩn bị đã được ghi nhận lúc "+old.time+". Bạn có thể sửa và nộp lại.",true);}}catch(e){}
+ fields.forEach(id=>$(id).addEventListener("input",()=>save("draft")));
+ $("cb-submit-text").onclick=()=>{if(fields.some(id=>!$(id).value.trim())){say("Hãy điền đủ ba ô: Chuẩn bị mẫu thử, Chuẩn bị dụng cụ và Chuẩn bị hóa chất/thuốc thử.",false);return;}
+  const d=save("text");say("Đã ghi nhận phần đề xuất chuẩn bị gõ tay lúc "+d.time+".",true);};
+ $("cb-image").onchange=e=>{const f=e.target.files[0];if(!f)return;imageName=f.name;$("cb-image-name").textContent="Hình đã chọn: "+f.name;
+  const r=new FileReader();r.onload=()=>{imageData=r.result;$("cb-preview").src=imageData;$("cb-preview").style.display="block";save("draft");};r.readAsDataURL(f);};
+ $("cb-submit-image").onclick=()=>{if(!imageName){say("Hãy chọn hình ảnh bài viết tay trước khi nộp.",false);return;}
+  const d=save("image");say("Đã ghi nhận hình ảnh bài viết tay “"+imageName+"” lúc "+d.time+".",true);};
+})();
+</script>
+</body>
+</html>
