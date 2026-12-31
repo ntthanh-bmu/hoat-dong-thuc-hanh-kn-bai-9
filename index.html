@@ -71,6 +71,17 @@ body.lan3-done .post-card .gv-answer{display:block}
 .completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
 @media(max-width:560px){.match-row{grid-template-columns:1fr}} 
 @media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+
+/* chuan-bi */
+#chuan-bi{margin-top:12px}
+#chuan-bi .cb-grid{display:grid;gap:14px}
+#chuan-bi label.cb-label{display:block;font-weight:700;margin:0 0 6px;color:var(--blue)}
+#chuan-bi textarea{min-height:92px;background:#fbfdff}
+#chuan-bi .cb-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#chuan-bi .cb-file{border:1.5px dashed var(--blue);border-radius:10px;padding:11px 14px;background:#fbfdff;cursor:pointer;font-weight:600;color:var(--blue)}
+#chuan-bi .cb-file input{display:block;margin-top:8px;font:inherit;color:var(--ink)}
+#chuan-bi img.cb-preview{max-width:100%;max-height:420px;border-radius:12px;border:1.5px solid var(--line);margin-top:12px;display:none}
+#chuan-bi .cb-note{color:var(--soft);font-size:14.5px}
 </style>
 </head>
 <body>
@@ -82,7 +93,21 @@ body.lan3-done .post-card .gv-answer{display:block}
   <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
 </header>
 <nav id="nav"></nav>
-<main id="main"></main>
+<main id="main"><section class="ind show" id="chuan-bi">
+<h2>Hoạt động đề xuất chuẩn bị</h2>
+<div class="req"><b>Đề bài:</b> Hãy đề xuất phần chuẩn bị cho bài thực hành này trước buổi học trên lớp. Gõ trực tiếp vào ba ô dưới đây rồi bấm <b>Nộp phần gõ tay</b>, hoặc viết tay, chụp hình rõ nét, chọn hình ảnh rồi bấm <b>Nộp hình ảnh bài viết tay</b>.</div>
+<div class="cb-grid">
+<div><label class="cb-label" for="cb-mau">Chuẩn bị mẫu thử</label><textarea id="cb-mau" placeholder="Đề xuất số viên bao cần chuẩn bị cho từng chỉ tiêu và lý do..."></textarea></div>
+<div><label class="cb-label" for="cb-dungcu">Chuẩn bị dụng cụ</label><textarea id="cb-dungcu" placeholder="Đề xuất thiết bị, dụng cụ, số lượng và chỉ tiêu sử dụng..."></textarea></div>
+<div><label class="cb-label" for="cb-hoachat">Chuẩn bị hóa chất/thuốc thử</label><textarea id="cb-hoachat" placeholder="Đề xuất tên hóa chất/thuốc thử, nồng độ và lượng dự kiến..."></textarea></div>
+</div>
+<div class="cb-actions"><button type="button" class="submit" id="cb-submit-text">Nộp phần gõ tay</button>
+<label class="cb-file">Chọn hình ảnh bài viết tay<input type="file" id="cb-image" accept="image/*"></label>
+<button type="button" class="submit" id="cb-submit-image">Nộp hình ảnh bài viết tay</button></div>
+<p class="cb-note" id="cb-image-name"></p><img class="cb-preview" id="cb-preview" alt="Hình ảnh bài viết tay đã chọn">
+<div class="feedback" id="cb-feedback" role="status"></div>
+</section>
+</main>
 <footer>Cả 4 chỉ tiêu, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
 <script>
 const DATA=[
@@ -498,6 +523,30 @@ function finish(d){
   show(current);
 }
 show(1);window.__started=true;
+</script>
+
+<script>
+(function(){
+ const key="chuan-bi-bai-9";const $=id=>document.getElementById(id);
+ const fields=["cb-mau","cb-dungcu","cb-hoachat"];let imageData="",imageName="";
+ const fb=$("cb-feedback");
+ function say(msg,ok){fb.className="feedback "+(ok?"ok":"hint");fb.innerHTML="<h3>"+(ok?"Đã ghi nhận":"Chưa đủ thông tin")+"</h3><p>"+msg+"</p>";}
+ function save(mode){const data={mode:mode,time:new Date().toLocaleString("vi-VN"),mau:$("cb-mau").value,dungcu:$("cb-dungcu").value,hoachat:$("cb-hoachat").value,imageName:imageName,imageData:imageData};
+  try{localStorage.setItem(key,JSON.stringify(data));}catch(e){try{data.imageData="";localStorage.setItem(key,JSON.stringify(data));}catch(_ ){}}
+  return data;}
+ try{const old=JSON.parse(localStorage.getItem(key)||"null");if(old){$("cb-mau").value=old.mau||"";$("cb-dungcu").value=old.dungcu||"";$("cb-hoachat").value=old.hoachat||"";imageName=old.imageName||"";imageData=old.imageData||"";
+  if(imageName)$("cb-image-name").textContent="Hình đã chọn: "+imageName;
+  if(imageData){$("cb-preview").src=imageData;$("cb-preview").style.display="block";}
+  if(old.mode)say("Phần đề xuất chuẩn bị đã được ghi nhận lúc "+old.time+". Bạn có thể sửa và nộp lại.",true);}}catch(e){}
+ fields.forEach(id=>$(id).addEventListener("input",()=>save("draft")));
+ $("cb-submit-text").onclick=()=>{if(fields.some(id=>!$(id).value.trim())){say("Hãy điền đủ ba ô: Chuẩn bị mẫu thử, Chuẩn bị dụng cụ và Chuẩn bị hóa chất/thuốc thử.",false);return;}
+  const d=save("text");say("Đã ghi nhận phần đề xuất chuẩn bị gõ tay lúc "+d.time+".",true);};
+ $("cb-image").onchange=e=>{const f=e.target.files[0];if(!f)return;imageName=f.name;$("cb-image-name").textContent="Hình đã chọn: "+f.name;
+  const r=new FileReader();r.onload=()=>{imageData=r.result;$("cb-preview").src=imageData;$("cb-preview").style.display="block";save("draft");};r.readAsDataURL(f);};
+ $("cb-submit-image").onclick=()=>{if(!imageName){say("Hãy chọn hình ảnh bài viết tay trước khi nộp.",false);return;}
+  const d=save("image");say("Đã ghi nhận hình ảnh bài viết tay “"+imageName+"” lúc "+d.time+".",true);};
+ const nav=document.getElementById("nav");if(nav){const b=document.createElement("button");b.type="button";b.textContent="Chuẩn bị";b.onclick=()=>document.getElementById("chuan-bi").scrollIntoView({behavior:"smooth",block:"start"});nav.insertBefore(b,nav.firstChild);}
+})();
 </script>
 </body>
 </html>
